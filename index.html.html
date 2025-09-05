@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Priory Penalty Shootout 2025</title>
+<meta name="description" content="School penalty shootout tournament manager — teams, schedule, standings, knockout bracket, media gallery, and rules in one file." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23000'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg: #0b1020;
+    --panel: #121a2c;
+    --muted: #9bb1d0;
+    --text: #e6edf7;
+    --accent: #33c3ff;
+    --accent2:#9eff7a;
+    --danger:#ff5a6d;
+    --warn:#ffcc66;
+    --ok:#5be37e;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    color-scheme: dark light;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f7f9fc; --panel:#ffffff; --muted:#44566c; --text:#0b1020; --shadow:0 10px 28px rgba(3,10,18,.12);
+    }
+  }
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1100px;margin:0 auto;padding:24px}
+  header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,0)), var(--bg);backdrop-filter:saturate(1.2) blur(8px)}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .nav h1{font-size:20px;margin:0 12px 0 0;letter-spacing:.2px;white-space:nowrap}
+  .nav .spacer{flex:1}
+  .tab{border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow);display:inline-flex;gap:8px;align-items:center}
+  .tab[aria-current="page"]{outline:2px solid var(--accent)}
+  .btn{border:0;cursor:pointer;border-radius:14px;padding:10px 14px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2)) , var(--panel);color:var(--text);box-shadow:var(--shadow)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-ghost{background:transparent;border:1px dashed rgba(255,255,255,.2)}
+  .btn-accent{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2)) , var(--accent);color:#001018}
+  .btn-danger{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.2)) , var(--danger)}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:980px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:720px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.grid-2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border-radius:18px;padding:16px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06)}
+  .card h3{margin:0 0 8px 0}
+  .muted{color:var(--muted)}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .right{margin-left:auto}
+  input,select,textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--text);padding:9px 11px;border-radius:12px;width:100%;box-sizing:border-box}
+  input[type="date"], input[type="datetime-local"]{min-width:210px}
+  label{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px;border-bottom:1px dashed rgba(255,255,255,.15);text-align:left}
+  th{font-weight:600;color:var(--muted)}
+  tr.highlight{background:linear-gradient(180deg, rgba(51,195,255,.15), rgba(51,195,255,0))}
+  .pill{padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12px}
+  .tag{display:inline-flex;gap:6px;align-items:center}
+  .kicker{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+  .hero{display:grid;gap:20px;grid-template-columns:1fr auto;align-items:center}
+  @media (max-width:900px){.hero{grid-template-columns:1fr}}
+  .logo-ball{width:52px;height:52px;border-radius:50%;background: radial-gradient(circle at 30% 30%, #fff 0 35%, #111 36% 38%, #fff 39% 100%);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .gallery img,.gallery video{width:100%;height:160px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow)}
+  .bracket{display:grid;grid-template-columns:repeat(3, 1fr);gap:20px}
+  .match{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+  .teamrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+  footer{margin-top:40px;padding:24px 0;border-top:1px dashed rgba(255,255,255,.15)}
+  .admin-chip{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+  .hidden{display:none !important}
+  .notice{background:linear-gradient(180deg, rgba(255,204,102,.2), rgba(255,204,102,.05));border:1px solid rgba(255,204,102,.45);padding:10px;border-radius:12px}
+  .success{background:linear-gradient(180deg, rgba(91,227,126,.2), rgba(91,227,126,.05));border:1px solid rgba(91,227,126,.45);}
+  .danger{background:linear-gradient(180deg, rgba(255,90,109,.2), rgba(255,90,109,.05));border:1px solid rgba(255,90,109,.45);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo-ball" aria-hidden="true"></div>
+      <h1 id="siteTitle">The Priory Penalty Shootout 2025</h1>
+      <nav class="row" aria-label="Primary">
+        <a class="tab" data-route="home" href="#home">Home</a>
+        <a class="tab" data-route="teams" href="#teams">Teams</a>
+        <a class="tab" data-route="schedule" href="#schedule">Schedule</a>
+        <a class="tab" data-route="standings" href="#standings">Standings</a>
+        <a class="tab" data-route="knockout" href="#knockout">Knockout</a>
+        <a class="tab" data-route="images" href="#images">Images</a>
+        <a class="tab" data-route="rules" href="#rules">Rules</a>
+      </nav>
+      <div class="spacer"></div>
+      <span id="adminChip" class="admin-chip" title="Edit lock"><strong>View‑only</strong></span>
+      <button id="adminBtn" class="btn" aria-controls="adminPanel">Admin</button>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <!-- Dynamic content loads here -->
+  </main>
+
+  <footer class="container">
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="kicker">Important Links</div>
+        <p><a id="signupLink" href="#" target="_blank" rel="noopener">Sign up form</a></p>
+        <p><a id="emailLink" href="#">Email the organizer</a></p>
+      </div>
+      <div class="card">
+        <div class="kicker">Backup</div>
+        <div class="row">
+          <button class="btn" id="exportBtn">Export data</button>
+          <label for="importFile" class="btn btn-ghost">Import data</label>
+          <input id="importFile" type="file" accept="application/json" class="sr-only" />
+        </div>
+        <p class="muted" style="margin-top:8px">All changes are auto‑saved in your browser. Export before moving devices.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">About</div>
+        <p>This single‑file app manages teams, a 3‑round league phase, and an 8‑team knockout. It includes standings with tiebreakers, match dates, media gallery, and a rules page. Admin actions are PIN‑locked.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Panel Modal -->
+  <dialog id="adminPanel" style="border:0;border-radius:18px;max-width:720px;width:92%;background:var(--panel);color:var(--text);box-shadow:var(--shadow);">
+    <form method="dialog" style="margin:0">
+      <div class="card" style="box-shadow:none">
+        <div class="row">
+          <h2 style="margin:0">Admin</h2>
+          <div class="right"></div>
+          <button class="btn" value="cancel" aria-label="Close">Close</button>
+        </div>
+        <div id="adminAuth"></div>
+        <div id="adminControls" class="hidden">
+          <div class="grid grid-2">
+            <div class="card" style="box-shadow:none;border:1px dashed rgba(255,255,255,.15)">
+              <h3>Tournament Settings</h3>
+              <label>Title<input id="titleInput" placeholder="Tournament name" /></label>
+              <div class="grid grid-2">
+                <label>Sign‑up URL<input id="signupInput" placeholder="https://…" /></label>
+                <label>Organizer Email<input id="emailInput" placeholder="you@example.com" /></label>
+              </div>
+              <div class="row">
+                <button id="saveSettingsBtn" type="button" class="btn btn-accent">Save</button>
+                <span id="saveSettingsNote" class="muted"></span>
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px dashed rgba(255,255,255,.15)">
+              <h3>Security</h3>
+              <p class="muted">Set or change the 4‑8 digit PIN required to edit.</p>
+              <label>New PIN<input id="newPin" type="password" inputmode="numeric" minlength="4" maxlength="8"/></label>
+              <div class="row">
+                <button id="changePinBtn" type="button" class="btn">Update PIN</button>
+                <span id="pinNote" class="muted"></span>
+              </div>
+              <div class="notice" style="margin-top:8px"><strong>Tip:</strong> This is a local lock only. Anyone with this file and your PIN can edit.</div>
+            </div>
+          </div>
+          <div class="row">
+            <button id="logoutBtn" type="button" class="btn btn-ghost">Lock Editing</button>
+            <button id="resetBtn" type="button" class="btn btn-danger right">Factory Reset</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+/*****************************
+ * Priory Penalty Shootout App
+ *****************************/
+(function(){
+  const LS_KEY = 'priory-penalty-2025-state-v1';
+  /** @type {AppState} */
+  let state = loadState();
+  let isAdmin = false;
+
+  // ---------- Utilities ----------
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const uuid = () => 'm_' + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
+
+  function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  function loadState(){
+    const empty = /** @type {AppState} */ ({
+      tournamentName: 'The Priory Penalty Shootout 2025',
+      links: { signupUrl: '#', email: '' },
+      pinHash: null,
+      teams: [],
+      started: false,
+      league: { rounds: [] },
+      knockout: { quarters: [], semis: [], final: null },
+      media: { images: [], videos: [] },
+    });
+    try{ return Object.assign(empty, JSON.parse(localStorage.getItem(LS_KEY) || 'null')||{});}catch{ return empty }
+  }
+
+  async function sha256(text){
+    try{
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    }catch{
+      // Fallback (weak)
+      let h=0; for(let i=0;i<text.length;i++){h=(h<<5)-h+text.charCodeAt(i); h|=0}
+      return 'x'+(h>>>0).toString(16);
+    }
+  }
+
+  function byId(id){ return state.teams.find(t=>t.id===id); }
+
+  function sortStandings(entries){
+    // Tiebreakers: Points, GD, GF, Head-to-Head (two-way), Wins, Name
+    const idxById = new Map(entries.map((e,i)=>[e.id,i]));
+    function h2h(a,b){
+      let ptsA=0, ptsB=0, gdA=0, gdB=0;
+      for(const r of state.league.rounds){
+        for(const m of r.matches){
+          if(m.a===a.id && m.b===b.id && isFinite(m.as) && isFinite(m.bs)){
+            if(m.as>m.bs){ptsA+=3}else if(m.as<m.bs){ptsB+=3}else{ptsA++;ptsB++}
+            gdA += m.as-m.bs; gdB += m.bs-m.as;
+          }else if(m.a===b.id && m.b===a.id && isFinite(m.as) && isFinite(m.bs)){
+            if(m.as>m.bs){ptsB+=3}else if(m.as<m.bs){ptsA+=3}else{ptsA++;ptsB++}
+            gdB += m.as-m.bs; gdA += m.bs-m.as;
+          }
+        }
+      }
+      if(ptsA!==ptsB) return ptsB-ptsA; // higher pts first
+      if(gdA!==gdB) return gdB-gdA;
+      return 0;
+    }
+    return entries.sort((x,y)=>{
+      if(x.pts!==y.pts) return y.pts-x.pts;
+      const gdX=x.gf-x.ga, gdY=y.gf-y.ga; if(gdX!==gdY) return gdY-gdX;
+      if(x.gf!==y.gf) return y.gf-x.gf;
+      const ht = h2h(x,y); if(ht!==0) return ht;
+      if(x.w!==y.w) return y.w-x.w;
+      return x.name.localeCompare(y.name);
+    });
+  }
+
+  function computeStandings(){
+    const map = new Map();
+    for(const t of state.teams){
+      map.set(t.id, { id:t.id, name:t.name, p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0 });
+    }
+    for(const r of state.league.rounds){
+      for(const m of r.matches){
+        if(!isFinite(m.as) || !isFinite(m.bs)) continue;
+        const A = map.get(m.a); const B = map.get(m.b);
+        A.p++; B.p++;
+        A.gf+=m.as; A.ga+=m.bs; B.gf+=m.bs; B.ga+=m.as;
+        if(m.as>m.bs){A.w++;B.l++;A.pts+=3}
+        else if(m.as<m.bs){B.w++;A.l++;B.pts+=3}
+        else{A.d++;B.d++;A.pts++;B.pts++}
+      }
+    }
+    return sortStandings([...map.values()]);
+  }
+
+  function canStart(){
+    if(state.started) return false;
+    if(state.teams.length<2) return false;
+    if(state.teams.length % 2 !== 0) return false; // require even
+    for(const t of state.teams){ if(t.players.length!==5 || t.players.some(p=>!p.trim())) return false }
+    return true;
+  }
+
+  function generateLeague(){
+    const ids = state.teams.map(t=>t.id);
+    if(ids.length%2!==0) throw new Error('Even number of teams required');
+    let arr=[...ids];
+    const n=arr.length, half=n/2; let rounds=[];
+    for(let r=0;r<3;r++){
+      const matches=[];
+      for(let i=0;i<half;i++){
+        const a=arr[i], b=arr[n-1-i];
+        matches.push({ id:uuid(), a, b, as:NaN, bs:NaN, date:'' });
+      }
+      rounds.push({ round:r+1, matches });
+      // rotate (circle method)
+      const fixed=arr[0]; const rest=arr.slice(1); rest.unshift(rest.pop()); arr=[fixed,...rest];
+    }
+    state.league.rounds = rounds;
+  }
+
+  function seedKnockout(){
+    const table = computeStandings();
+    if(table.length<8){ alert('Need at least 8 teams to seed knockout.'); return }
+    const seeds = table.slice(0,8).map((e,i)=>({seed:i+1,id:e.id,name:e.name}));
+    // QFs: 1v8, 4v5, 3v6, 2v7
+    const mk = (a,b) => ({ id:uuid(), a:a.id, b:b.id, aSeed:a.seed, bSeed:b.seed, as:NaN, bs:NaN, winner:null, date:'' });
+    state.knockout.quarters = [ mk(seeds[0],seeds[7]), mk(seeds[3],seeds[4]), mk(seeds[2],seeds[5]), mk(seeds[1],seeds[6]) ];
+    state.knockout.semis = [ {id:uuid(), from:'QF1', a:null, b:null, as:NaN, bs:NaN, winner:null, date:''}, {id:uuid(), from:'QF2', a:null, b:null, as:NaN, bs:NaN, winner:null, date:''} ];
+    state.knockout.final = { id:uuid(), from:'SF', a:null, b:null, as:NaN, bs:NaN, winner:null, date:'' };
+    progressBracket();
+  }
+
+  function progressBracket(){
+    const q = state.knockout.quarters;
+    const qW = q.map(m=>pickWinner(m));
+    // Semis: QF1 vs QF2, QF3 vs QF4
+    state.knockout.semis[0].a = qW[0];
+    state.knockout.semis[0].b = qW[1];
+    state.knockout.semis[1].a = qW[2];
+    state.knockout.semis[1].b = qW[3];
+    for(const m of state.knockout.semis){ m.winner = pickWinner(m) }
+    const sW = state.knockout.semis.map(m=>m.winner);
+    state.knockout.final.a = sW[0];
+    state.knockout.final.b = sW[1];
+    state.knockout.final.winner = pickWinner(state.knockout.final);
+  }
+
+  function pickWinner(m){
+    if(m==null) return null;
+    if(Number.isFinite(m.as) && Number.isFinite(m.bs)){
+      if(m.as>m.bs) return m.a; if(m.bs>m.as) return m.b;
+      // tie: require manual winner set via m.winner
+      return m.winner || null;
+    }
+    return m.winner || null;
+  }
+
+  function fmtTeam(id){ const t = byId(id); return t? t.name : 'TBD' }
+
+  // ---------- Rendering ----------
+  const routes = {
+    home(){
+      const table = computeStandings();
+      const next = upcomingMatches(6);
+      return /*html*/`
+        <section class="hero">
+          <div>
+            <div class="kicker">Welcome</div>
+            <h2 style="margin:.2em 0 0 0">${escapeHtml(state.tournamentName)}</h2>
+            <p class="muted">League phase: 3 shootouts per team. Top 8 advance to knockout.</p>
+            <div class="row" style="gap:10px;margin-top:6px">
+              <a class="btn btn-accent" href="#teams">Configure Teams</a>
+              <a class="btn" href="#standings">View Standings</a>
+              <a class="btn" href="#images">Last Year's Media</a>
+            </div>
+          </div>
+          <div class="card" aria-live="polite">
+            <div class="kicker">Status</div>
+            <p>${state.started ? '<span class="pill tag">League in progress</span>' : '<span class="pill tag">Not started</span>'}</p>
+            <p><strong>${state.teams.length}</strong> teams registered</p>
+            <p class="muted">Admin‑only: you can start the tournament once all teams have 5 players and there is an even number of teams.</p>
+          </div>
+        </section>
+
+        <div class="grid grid-2" style="margin-top:20px">
+          <div class="card">
+            <h3>Standings (Top 8 highlighted)</h3>
+            ${renderStandings(table, 8)}
+          </div>
+          <div class="card">
+            <h3>Upcoming</h3>
+            ${next.length? renderUpcoming(next): '<p class="muted">No scheduled matches yet.</p>'}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Media from Last Year</h3>
+          ${renderMediaPreview()}
+          <div class="row">
+            <a class="btn" href="#images">Open Gallery</a>
+            ${isAdmin ? '<button class="btn" data-action="quickAddDemoMedia">Add demo items</button>' : ''}
+          </div>
+        </div>
+      `;
+    },
+
+    teams(){
+      const canStartNote = state.started? '' : (!state.teams.length? '<p class="muted">Add teams below. Each team must list exactly five players.</p>' : '');
+      return /*html*/`
+        <div class="row" style="align-items:flex-end">
+          <div>
+            <h2 style="margin:0">Teams</h2>
+            <div class="kicker">${state.teams.length} total</div>
+          </div>
+          <div class="right row">
+            ${!state.started && isAdmin? '<button class="btn" data-action="addTeam">Add Team</button>' : ''}
+            ${!state.started && isAdmin? '<button class="btn" data-action="quickAddTeams">Quick demo fill</button>' : ''}
+          </div>
+        </div>
+        ${canStartNote}
+        <div class="grid grid-3" id="teamsGrid">
+          ${state.teams.map(renderTeamCard).join('')}
+        </div>
+        <div class="row" style="margin-top:12px">
+          ${!state.started && isAdmin? `<button class="btn btn-accent" data-action="startTournament" ${canStart()? '' : 'disabled'}>Start Tournament</button>`: ''}
+          ${!state.started? `<span class="muted">${state.teams.length%2!==0? 'Need an even number of teams.' : ''}</span>`:''}
+        </div>
+      `;
+    },
+
+    schedule(){
+      if(!state.started) return `<div class="card notice"><strong>Not started.</strong> Configure teams and start the tournament first.</div>`;
+      return /*html*/`
+        <h2 style="margin:0 0 8px 0">League Schedule</h2>
+        <p class="muted">Set dates (optional). Enter scores as shootout goals (e.g., 4–3). Draws are allowed in league.</p>
+        ${state.league.rounds.map(renderRound).join('')}
+      `;
+    },
+
+    standings(){
+      if(!state.started) return `<div class="card notice"><strong>Not started.</strong> Standings appear once the league begins.</div>`;
+      const table = computeStandings();
+      const readyForKO = table.length>=8;
+      return /*html*/`
+        <div class="row">
+          <div>
+            <h2 style="margin:0">Standings</h2>
+            <div class="kicker">Tiebreakers: Pts, GD, GF, H2H, Wins, Name</div>
+          </div>
+          <div class="right">
+            ${isAdmin? `<button class="btn" data-action="seedKnockout" ${readyForKO? '' : 'disabled'}>Seed Top 8 to Knockout</button>`:''}
+          </div>
+        </div>
+        ${renderStandings(table, 8)}
+      `;
+    },
+
+    knockout(){
+      if(!state.knockout.quarters.length) return `<div class="card notice">No bracket yet. Seed from <a href='#standings'>Standings</a> once the league phase is complete.</div>`;
+      return /*html*/`
+        <div class="row">
+          <h2 style="margin:0">Knockout Bracket</h2>
+          <div class="right row">
+            ${isAdmin? '<button class="btn" data-action="progressBracket">Refresh Progression</button>':''}
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">${renderKOStage('Quarterfinals', state.knockout.quarters)}</div>
+          <div class="card">${renderKOStage('Semifinals', state.knockout.semis)}</div>
+          <div class="card">${renderKOStage('Final', [state.knockout.final])}</div>
+        </div>
+      `;
+    },
+
+    images(){
+      return /*html*/`
+        <div class="row">
+          <div>
+            <h2 style="margin:0">Images & Videos (Last Year)</h2>
+            <div class="kicker">Gallery</div>
+          </div>
+          <div class="right"></div>
+        </div>
+        <div class="gallery" id="mediaGallery">
+          ${state.media.images.map(img=>`<figure><img src="${img.src}" alt="${escapeHtml(img.caption||'Event photo')}"/><figcaption class='muted' style='font-size:12px'>${escapeHtml(img.caption||'')}</figcaption></figure>`).join('')}
+          ${state.media.videos.map(v=>`<div><video src="${v.src}" controls></video></div>`).join('')}
+          ${(!state.media.images.length && !state.media.videos.length)? '<p class="muted">No media yet.</p>':''}
+        </div>
+        ${isAdmin? `
+        <div class="card" style="margin-top:16px">
+          <h3>Add Media</h3>
+          <div class="grid grid-2">
+            <div>
+              <label>Upload image<input id="addImageFile" type="file" accept="image/*" /></label>
+              <label>Caption<input id="addImageCaption" placeholder="Optional"/></label>
+              <button class="btn" data-action="addImage">Add Image</button>
+            </div>
+            <div>
+              <label>Video file<input id="addVideoFile" type="file" accept="video/*" /></label>
+              <button class="btn" data-action="addVideo">Add Video</button>
+              <p class='muted'>Small clips recommended; large files may not persist well.</p>
+            </div>
+          </div>
+        </div>`: ''}
+      `;
+    },
+
+    rules(){
+      return /*html*/`
+        <div class="card">
+          <h2 style="margin-top:0">Rules</h2>
+          <ol>
+            <li>Each match is a penalty shootout. Both teams take 5 kicks; if tied in <em>knockout</em>, continue sudden death until a winner is decided.</li>
+            <li>League phase: each team plays 3 shootouts across 3 rounds. Wins = 3 pts, Draw = 1 pt, Loss = 0 pts.</li>
+            <li>Top 8 teams after league advance to the knockout bracket (1 vs 8, 4 vs 5, 3 vs 6, 2 vs 7).</li>
+            <li>Team roster: exactly 5 players registered. Substitutions allowed only before the tournament starts.</li>
+            <li>Conduct: respect for referees, opponents, and volunteers. Unsafe behavior may result in removal.</li>
+          </ol>
+          <h3>Tiebreakers (League Table)</h3>
+          <ol>
+            <li>Total points</li>
+            <li>Goal difference (GF − GA)</li>
+            <li>Goals for (GF)</li>
+            <li>Head‑to‑head (between tied teams if applicable)</li>
+            <li>Total wins</li>
+            <li>Alphabetical by team name</li>
+          </ol>
+          <p class="muted">Notes: Draws are allowed during league rounds only. Please aim for an even number of teams before starting.</p>
+        </div>
+      `;
+    }
+  };
+
+  function renderStandings(table, highlightTopN=0){
+    return /*html*/`
+      <div class="card" style="box-shadow:none">
+        <table>
+          <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+          <tbody>
+            ${table.map((e,i)=>{
+              const gd=e.gf-e.ga; const hl= i<highlightTopN? 'class="highlight"' : '';
+              return `<tr ${hl}><td>${i+1}</td><td>${escapeHtml(e.name)}</td><td>${e.p}</td><td>${e.w}</td><td>${e.d}</td><td>${e.l}</td><td>${e.gf}</td><td>${e.ga}</td><td>${gd}</td><td><strong>${e.pts}</strong></td></tr>`
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function upcomingMatches(limit=6){
+    const all=[]; if(!state.started) return all;
+    for(const r of state.league.rounds){
+      for(const m of r.matches){ all.push({round:r.round, ...m}) }
+    }
+    const withDates = all.filter(m=>m.date && !Number.isFinite(m.as) && !Number.isFinite(m.bs));
+    withDates.sort((a,b)=> new Date(a.date) - new Date(b.date));
+    return withDates.slice(0,limit);
+  }
+
+  function renderUpcoming(list){
+    return /*html*/`
+      <div class="grid">
+        ${list.map(m=>{
+          return `<div class="row" style="justify-content:space-between"><span>R${m.round}: <strong>${escapeHtml(fmtTeam(m.a))}</strong> vs <strong>${escapeHtml(fmtTeam(m.b))}</strong></span><span class="pill">${new Date(m.date).toLocaleString()}</span></div>`
+        }).join('')}
+      </div>`;
+  }
+
+  function renderTeamCard(team){
+    return /*html*/`
+      <div class="card" data-team="${team.id}">
+        <div class="row">
+          <h3 contenteditable="${isAdmin && !state.started}" data-ce="teamName">${escapeHtml(team.name)}</h3>
+          ${isAdmin && !state.started? `<button class="btn btn-ghost right" data-action="removeTeam" title="Remove">Remove</button>`:''}
+        </div>
+        <div class="grid">
+          ${team.players.map((p,i)=>`<label>Player ${i+1}<input ${isAdmin && !state.started? '' : 'readonly'} value="${escapeHtml(p)}" data-player-index="${i}"/></label>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  function renderRound(r){
+    return /*html*/`
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Round ${r.round}</h3>
+        <div class="grid">
+          ${r.matches.map(m=>{
+            const a=fmtTeam(m.a), b=fmtTeam(m.b);
+            return `<div class="match" data-match="${m.id}">
+              <div class="teamrow">
+                <div><strong>${escapeHtml(a)}</strong></div>
+                <input type="number" min="0" step="1" placeholder="–" ${isAdmin? '' : 'readonly'} value="${Number.isFinite(m.as)? m.as : ''}" data-field="as"/>
+                <span class="muted">vs</span>
+                <input type="number" min="0" step="1" placeholder="–" ${isAdmin? '' : 'readonly'} value="${Number.isFinite(m.bs)? m.bs : ''}" data-field="bs"/>
+                <div class="right"></div>
+              </div>
+              <div class="row" style="margin-top:8px;align-items:center">
+                <label>Date<input type="datetime-local" ${isAdmin? '' : 'readonly'} value="${m.date||''}" data-field="date"></label>
+                ${Number.isFinite(m.as)&&Number.isFinite(m.bs)? `<span class="pill">Result: <strong>${m.as}–${m.bs}</strong></span>`:''}
+              </div>
+            </div>`
+          }).join('')}
+        </div>
+      </div>`
+  }
+
+  function renderKOStage(title, matches){
+    return /*html*/`
+      <h3 style="margin-top:0">${title}</h3>
+      <div class="grid">
+        ${matches.map((m,i)=>{
+          if(!m) return '';
+          const a=fmtTeam(m.a), b=fmtTeam(m.b);
+          const tied = Number.isFinite(m.as)&&Number.isFinite(m.bs)&&m.as===m.bs;
+          return `<div class="match" data-kmatch="${m.id}">
+              <div class="teamrow">
+                <div><strong>${escapeHtml(a)}</strong></div>
+                <input type="number" min="0" step="1" placeholder="–" ${isAdmin? '' : 'readonly'} value="${Number.isFinite(m.as)? m.as : ''}" data-field="as"/>
+                <span class="muted">vs</span>
+                <input type="number" min="0" step="1" placeholder="–" ${isAdmin? '' : 'readonly'} value="${Number.isFinite(m.bs)? m.bs : ''}" data-field="bs"/>
+              </div>
+              <div class="row" style="margin-top:8px;align-items:center">
+                <label>Date<input type="datetime-local" ${isAdmin? '' : 'readonly'} value="${m.date||''}" data-field="date"></label>
+                ${tied && isAdmin? `<label style="margin-left:10px">Tie winner
+                  <select data-field="winner">
+                    <option value="">— choose —</option>
+                    <option value="${m.a}">${escapeHtml(a)}</option>
+                    <option value="${m.b}">${escapeHtml(b)}</option>
+                  </select>
+                </label>`:''}
+                ${m.winner? `<span class="pill" style="margin-left:auto">Winner: <strong>${escapeHtml(fmtTeam(m.winner))}</strong></span>`:''}
+              </div>
+            </div>`
+        }).join('')}
+      </div>`
+  }
+
+  function renderMediaPreview(){
+    const imgs = state.media.images.slice(0,6);
+    const vids = state.media.videos.slice(0,2);
+    if(!imgs.length && !vids.length) return '<p class="muted">No media yet. Add images or videos in the Images page.</p>';
+    return `<div class="gallery">${imgs.map(i=>`<img src="${i.src}" alt="${escapeHtml(i.caption||'Event photo')}"/>`).join('')}${vids.map(v=>`<video src="${v.src}" muted controls></video>`).join('')}</div>`;
+  }
+
+  // ---------- Router ----------
+  function setRoute(hash){ location.hash = hash }
+  function getRoute(){ return (location.hash.replace('#','') || 'home').split('?')[0] }
+  function render(){
+    const route = getRoute();
+    $('#siteTitle').textContent = state.tournamentName;
+    // nav active
+    $$('.tab').forEach(a=> a.setAttribute('aria-current', a.dataset.route===route? 'page' : 'false'));
+    // content
+    const view = routes[route] ? routes[route]() : '<p>Not Found</p>';
+    $('#app').innerHTML = view;
+  }
+
+  // ---------- Event Delegation ----------
+  document.addEventListener('click', async (e)=>{
+    const t = e.target;
+    if(!(t instanceof HTMLElement)) return;
+
+    if(t.matches('[data-action="addTeam"]')){ e.preventDefault(); addTeam(); }
+    if(t.matches('[data-action="removeTeam"]')){ e.preventDefault(); removeTeam(t.closest('[data-team]')?.dataset.team); }
+    if(t.matches('[data-action="quickAddTeams"]')){ e.preventDefault(); quickTeams(); }
+    if(t.matches('[data-action="startTournament"]')){ e.preventDefault(); if(confirm('Start the tournament? Teams will lock.')){ startTournament(); } }
+    if(t.matches('[data-action="seedKnockout"]')){ e.preventDefault(); seedKnockout(); save(); render(); }
+    if(t.matches('[data-action="progressBracket"]')){ e.preventDefault(); progressBracket(); save(); render(); }
+    if(t.matches('[data-action="quickAddDemoMedia"]')){ e.preventDefault(); addDemoMedia(); }
+    if(t.id==='adminBtn'){ e.preventDefault(); openAdmin(); }
+    if(t.id==='logoutBtn'){ e.preventDefault(); isAdmin=false; updateAdminChip(); $('#adminPanel').close(); render(); }
+    if(t.id==='resetBtn'){ e.preventDefault(); if(confirm('Factory reset? This clears all local data.')){ localStorage.removeItem(LS_KEY); state = loadState(); isAdmin=false; updateAdminChip(); render(); } }
+    if(t.id==='saveSettingsBtn'){ e.preventDefault(); saveSettings(); }
+    if(t.id==='changePinBtn'){ e.preventDefault(); changePin(); }
+    if(t.matches('[data-action="addImage"]')){ e.preventDefault(); await addImage(); }
+    if(t.matches('[data-action="addVideo"]')){ e.preventDefault(); await addVideo(); }
+  });
+
+  document.addEventListener('input', (e)=>{
+    const el = e.target;
+    if(!(el instanceof HTMLElement)) return;
+    // Team edits
+    if(el.hasAttribute('data-ce')){
+      const wrap = el.closest('[data-team]'); if(!wrap) return; const id=wrap.dataset.team; const team=byId(id); if(!team) return;
+      if(el.getAttribute('data-ce')==='teamName'){ team.name = el.textContent.trim().slice(0,60); save(); }
+    }
+    if(el.hasAttribute('data-player-index')){
+      const wrap = el.closest('[data-team]'); const id=wrap?.dataset.team; const team=byId(id); if(!team) return;
+      const idx = parseInt(el.getAttribute('data-player-index'),10); team.players[idx] = el.value; save();
+    }
+    // Schedule inputs
+    if(el.closest('[data-match]')){
+      const id = el.closest('[data-match]').dataset.match;
+      for(const r of state.league.rounds){
+        const m=r.matches.find(x=>x.id===id); if(!m) continue;
+        if(el.dataset.field==='as'){ m.as = el.value===''? NaN : clampInt(el.value); }
+        if(el.dataset.field==='bs'){ m.bs = el.value===''? NaN : clampInt(el.value); }
+        if(el.dataset.field==='date'){ m.date = el.value; }
+        break;
+      }
+      save(); render();
+    }
+    // KO inputs
+    if(el.closest('[data-kmatch]')){
+      const id = el.closest('[data-kmatch]').dataset.kmatch;
+      const all=[...state.knockout.quarters, ...state.knockout.semis, state.knockout.final].filter(Boolean);
+      const m = all.find(x=>x && x.id===id); if(!m) return;
+      if(el.dataset.field==='as'){ m.as = el.value===''? NaN : clampInt(el.value); }
+      if(el.dataset.field==='bs'){ m.bs = el.value===''? NaN : clampInt(el.value); }
+      if(el.dataset.field==='date'){ m.date = el.value; }
+      if(el.dataset.field==='winner'){ m.winner = el.value||null; }
+      progressBracket(); save(); render();
+    }
+    // Admin settings live links
+    if(el.id==='titleInput'){ state.tournamentName = el.value||'The Priory Penalty Shootout 2025'; save(); $('#siteTitle').textContent = state.tournamentName; }
+  });
+
+  window.addEventListener('hashchange', render);
+
+  // ---------- Admin Panel ----------
+  function updateAdminChip(){
+    const chip = $('#adminChip');
+    chip.innerHTML = isAdmin? `<strong>Editing</strong>` : `<strong>View‑only</strong>`;
+    chip.style.background = isAdmin? 'linear-gradient(180deg, rgba(51,195,255,.25), rgba(51,195,255,.05))' : '';
+  }
+
+  function openAdmin(){
+    const dlg = $('#adminPanel');
+    const auth = $('#adminAuth');
+    const controls = $('#adminControls');
+    if(!dlg.open) dlg.showModal();
+    const hasPin = !!state.pinHash;
+    if(isAdmin){
+      auth.innerHTML = '';
+      controls.classList.remove('hidden');
+      $('#titleInput').value = state.tournamentName;
+      $('#signupInput').value = state.links.signupUrl||'';
+      $('#emailInput').value = state.links.email||'';
+      $('#saveSettingsNote').textContent = '';
+      $('#pinNote').textContent = '';
+      return;
+    }
+    controls.classList.add('hidden');
+    auth.innerHTML = hasPin ? renderPinLogin() : renderPinSetup();
+    auth.querySelector('input')?.focus();
+
+    auth.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const form = e.target; if(!(form instanceof HTMLFormElement)) return;
+      const pin = form.querySelector('input')?.value||'';
+      if(!pin || pin.length<4) { form.querySelector('.msg').textContent = 'Enter a 4‑8 digit PIN'; return; }
+      if(!state.pinHash){
+        state.pinHash = await sha256(pin);
+        save(); isAdmin=true; updateAdminChip(); render(); openAdmin();
+      } else {
+        const ok = (await sha256(pin))===state.pinHash;
+        if(ok){ isAdmin=true; updateAdminChip(); render(); openAdmin(); }
+        else{ form.querySelector('.msg').textContent = 'Incorrect PIN'; }
+      }
+    }, {once:true});
+  }
+
+  function renderPinLogin(){
+    return `<div class="card" style="box-shadow:none;border:1px dashed rgba(255,255,255,.2)">
+      <h3>Enter PIN to edit</h3>
+      <form class="row">
+        <input type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="••••" />
+        <button class="btn btn-accent" type="submit">Unlock</button>
+        <span class="msg muted"></span>
+      </form>
+    </div>`
+  }
+  function renderPinSetup(){
+    return `<div class="card success" style="box-shadow:none">
+      <h3>Set an admin PIN</h3>
+      <p class="muted">First time setup — choose a 4‑8 digit PIN.</p>
+      <form class="row">
+        <input type="password" inputmode="numeric" minlength="4" maxlength="8" placeholder="Choose a PIN" />
+        <button class="btn btn-accent" type="submit">Set & Unlock</button>
+        <span class="msg muted"></span>
+      </form>
+    </div>`
+  }
+
+  async function changePin(){
+    const v = $('#newPin').value.trim();
+    if(v.length<4 || v.length>8){ $('#pinNote').textContent='Use 4‑8 digits'; return }
+    state.pinHash = await sha256(v); save(); $('#newPin').value=''; $('#pinNote').textContent='PIN updated';
+  }
+
+  function saveSettings(){
+    state.tournamentName = $('#titleInput').value || 'The Priory Penalty Shootout 2025';
+    state.links.signupUrl = $('#signupInput').value||'#';
+    state.links.email = $('#emailInput').value||'';
+    save(); $('#siteTitle').textContent = state.tournamentName; updateLinks();
+    $('#saveSettingsNote').textContent = 'Saved';
+  }
+
+  function updateLinks(){
+    const s = state.links.signupUrl || '#';
+    $('#signupLink').href = s; $('#signupLink').textContent = s==='#' ? 'Sign up form' : 'Sign up form ↗';
+    const email = state.links.email||''; const href = email? `mailto:${email}` : '#';
+    $('#emailLink').href = href; $('#emailLink').textContent = email? `${email}` : 'Email the organizer';
+  }
+
+  // ---------- Teams CRUD ----------
+  function addTeam(){
+    const id = uuid();
+    state.teams.push({ id, name: `Team ${state.teams.length+1}`, players: ['', '', '', '', ''] });
+    save(); render();
+  }
+  function removeTeam(id){
+    state.teams = state.teams.filter(t=>t.id!==id); save(); render();
+  }
+  function quickTeams(){
+    if(!confirm('Fill with sample teams & players? This will overwrite current teams.')) return;
+    const names = ['Priory A','Priory B','Oakfield','Cedar','Maple','Willow','Elm','Ash','Birch','Hawthorn','Chestnut','Sycamore'];
+    state.teams = names.slice(0,8).map((n,i)=>({ id:uuid(), name:n, players:Array.from({length:5},(_,j)=>`${n} Player ${j+1}`)}));
+    save(); render();
+  }
+
+  // ---------- Tournament Flow ----------
+  function startTournament(){
+    if(!canStart()){ alert('Cannot start yet. Ensure an even number of teams and 5 players per team.'); return; }
+    state.started = true; generateLeague(); save(); setRoute('#schedule'); render();
+  }
+
+  function clampInt(v){ v=parseInt(v,10); if(!Number.isFinite(v)||v<0) return 0; return Math.min(v, 50); } // sensible max
+
+  // ---------- Media ----------
+  async function fileToDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }) }
+  async function addImage(){
+    const f = $('#addImageFile').files?.[0];
+    if(!f){ alert('Choose an image'); return }
+    const url = await fileToDataURL(f); const cap=$('#addImageCaption').value;
+    state.media.images.unshift({ id:uuid(), src:url, caption:cap }); save(); $('#addImageFile').value=''; $('#addImageCaption').value=''; render();
+  }
+  async function addVideo(){
+    const f = $('#addVideoFile').files?.[0]; if(!f){ alert('Choose a video file'); return }
+    const url = await fileToDataURL(f); state.media.videos.unshift({ id:uuid(), src:url }); save(); $('#addVideoFile').value=''; render();
+  }
+  function addDemoMedia(){
+    // Tiny inline placeholders (1x1 PNGs tinted) just to show layout — real media should be added via Images page.
+    const px = c=>`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Crect width='100%25' height='100%25' fill='${encodeURIComponent(c)}'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='white' font-family='system-ui'%3EPhoto%3C/text%3E%3C/svg%3E`;
+    state.media.images.unshift({id:uuid(),src:px('#1b315b'),caption:'Shootout 1'},{id:uuid(),src:px('#0f5c3f'),caption:'Crowd'},{id:uuid(),src:px('#7c2f2f'),caption:'Winners'});
+    save(); render();
+  }
+
+  // ---------- Import / Export ----------
+  $('#exportBtn').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), {href:url, download:'priory-penalty-data.json'});
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 500);
+  });
+  $('#importFile').addEventListener('change', async (e)=>{
+    const f = e.target.files?.[0]; if(!f) return;
+    const text = await f.text();
+    try{ const obj = JSON.parse(text); state = Object.assign(loadState(), obj); save(); isAdmin=false; updateAdminChip(); render(); }
+    catch{ alert('Invalid file'); }
+    e.target.value='';
+  });
+
+  // ---------- Helpers ----------
+  function escapeHtml(s){ return (s??'').toString().replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])) }
+
+  // ---------- Init ----------
+  updateLinks(); updateAdminChip(); render();
+
+})();
+
+/**
+ * @typedef {Object} Team
+ * @prop {string} id
+ * @prop {string} name
+ * @prop {string[]} players
+ *
+ * @typedef {Object} LeagueMatch
+ * @prop {string} id
+ * @prop {string} a
+ * @prop {string} b
+ * @prop {number} as
+ * @prop {number} bs
+ * @prop {string} date
+ *
+ * @typedef {Object} AppState
+ * @prop {string} tournamentName
+ * @prop {{signupUrl:string, email:string}} links
+ * @prop {string|null} pinHash
+ * @prop {Team[]} teams
+ * @prop {boolean} started
+ * @prop {{rounds: {round:number, matches: LeagueMatch[]}[]}} league
+ * @prop {{quarters:any[], semis:any[], final:any}} knockout
+ * @prop {{images:{id:string,src:string,caption?:string}[], videos:{id:string,src:string}[]}} media
+ */
+</script>
+</body>
+</html>
